@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五灯起跑 · 赛车起步反应训练 | 成人百科导航</title>
+<meta name="description" content="等五盏红灯全部熄灭，测量起步反应时间，查看最近五次成绩。含成人百科入口，仅限成年人。">
+<style>
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{font:16px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}button,select{cursor:pointer}button{border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.wrap{width:min(90%,1160px);margin:auto}
+nav,.brand,.adult,footer,.resources a{display:flex;align-items:center}
+nav{min-height:76px;gap:32px;font-size:15px}nav svg{width:34px}.brand{margin-right:auto;font-weight:bold;font-size:23px;gap:10px}.adult{padding:8px 17px;gap:10px;font-weight:700}
+.adult:after,.resources a:after{content:"↗";font-family:Arial;font-size:18px;line-height:1}
+.jump:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
+.resources{padding:48px 0}.resources h2{font-size:22px;margin-bottom:18px}.links{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.resources a{gap:8px;justify-content:space-between}.resources small{display:block;font-size:14px;font-weight:400;opacity:.84}.resources a:hover b{text-decoration:underline}
+footer{font-size:13px;justify-content:space-between;padding:22px 0;gap:15px}footer a{white-space:nowrap}
+@media(max-width:760px){nav{min-height:62px;gap:10px}.brand{font-size:19px;gap:6px}nav svg{width:27px}.adult{font-size:14px;padding:7px 11px;gap:5px}.jump{display:none}.links{grid-template-columns:1fr;gap:10px}.resources{padding:30px 0}.resources h2{margin-bottom:12px}}
+
+body{--focus:#ffdb3f;background:#080f21;color:#f1f5ff}
+header{background:#080f21;border-bottom:1px solid #26314b}.brand, h1,h2{transform:skewX(-10deg);font-weight:1000}.brand svg{color:#ffdb3f}.adult{border:1px solid #8193b8;border-radius:6px}.adult:hover{background:#1438ec}
+.hero{position:relative;isolation:isolate;background:#001042}
+.hero img{position:absolute;right:0;height:100%;width:100%;object-fit:cover;object-position:70% 53%;z-index:-2}
+.hero:before{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#001043 3%,transparent 54%),linear-gradient(0deg,#080f21,transparent 23%);z-index:-1}
+.intro{height:clamp(415px,35vw,580px);display:flex;flex-direction:column;align-items:start;justify-content:center;padding-bottom:64px}
+h1{font-size:clamp(61px,6.3vw,96px);line-height:1.07;letter-spacing:.012em;text-shadow:0 3px 25px #021237;-webkit-text-stroke:.018em}
+.intro p{margin-top:24px;font-weight:bold;font-size:17px;text-shadow:0 1px 5px #001043}
+.check{display:inline-block;width:1.05em;height:.6em;margin:0 0 .06em .17em;background:repeating-conic-gradient(#ffdb3f 0 25%,transparent 0 50%) 0/ .3em .3em}
+#play{position:relative;margin-top:-54px;display:grid;grid-template-columns:1.25fr 1fr;gap:5%;padding:34px 4%;background:#111c36;border-top:4px solid #194cfc;border-radius:10px;box-shadow:0 14px 40px #0003}
+.pad{text-align:center}.lights{display:flex;justify-content:center;gap:4%;padding:14px;background:#070d1e;border-radius:12px;border:1px solid #253251}
+.lights i{width:14%;max-width:65px;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffffff21 1px,transparent 1.3px) 0/5px 5px,#38162a;box-shadow:inset 0 3px 8px #000,0 1px 2px #63779880}
+.lights .lit{background:radial-gradient(#ff9999 1px,transparent 1.3px) 0/5px 5px,#ff1e2b;box-shadow:0 0 24px #f0152caa}
+#message{margin:16px auto;color:#dce6ff}#start{touch-action:none;color:#080f21;background:#ffdb3f;font-weight:900;width:100%;height:58px;font-size:20px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);user-select:none}
+#start:hover{background:#ffe577}#start:focus-visible{outline-offset:-5px;outline-color:#1438ec}
+#start.wait{background:#344463;color:white}#start.go{background:#5cfcbd}
+.stats{border-left:1px solid #344463;padding-left:11%;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.pair,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}.pair>div{flex:1}
+.stats span,.stats button{font-size:14px;color:#beccef}.stats button{padding:5px 0}.stats button:hover{color:#fff}.stats button:disabled{opacity:.65;cursor:default}.stats strong{display:block;font:700 clamp(32px,3.3vw,52px)/1.25 Consolas,monospace;color:white;letter-spacing:-.04em}.stats #best{color:#ffdb3f}
+.line{border-top:1px solid #344463;padding-top:14px}#history{display:flex;gap:7px;font:16px Consolas,monospace}#history b{min-width:0;overflow-wrap:anywhere;background:#1e2d4d;flex:1;padding:8px 0;text-align:center;border-radius:4px}
+.resources h2{width:fit-content}.resources a{border-left:3px solid #2659ff;padding:2px 18px}.resources small,footer{color:#beccef}footer{border-top:1px solid #273558}
+@media(max-width:850px){#play{grid-template-columns:1fr;gap:22px;padding:22px}.stats{border:0;padding:0;gap:10px}.pair{text-align:center}.intro{height:365px}.intro p{font-size:15px}}
+@media(max-width:640px){.hero img{height:auto;bottom:0;width:100%;aspect-ratio:1.64;object-position:94% center;mask-image:linear-gradient(transparent,#000 19%)}.hero:before{background:linear-gradient(#001043 0%,#001043 26%,transparent 50%,transparent 84%,#080f21)}.intro{height:calc(145px + 61vw);padding:30px 0 0;justify-content:start}h1{font-size:10.6vw;letter-spacing:0}h1 br{display:none}.intro p{margin-top:12px;font-size:14px}#play{margin-top:-18px;padding:18px 15px}.lights{padding:12px 4px}#message{font-size:14px;margin:12px auto}#start{height:50px}.stats span,.stats button{font-size:13px}}
+
+</style></head>
+<body id="top">
+<header><nav class="wrap" aria-label="站点导航">
+<a class="brand" href="#top"><svg viewBox="0 0 48 32" fill="currentColor"><path d="M0 29 13 3H21L8 29zm12 0L25 3h8L20 29zm12 0L37 3h10L34 29z"/></svg>五灯起跑</a>
+<a class="jump" href="#play">起步测试</a><a class="jump" href="#more">赛事日历</a>
+<a class="adult" href="https://chengrenbaike.com/" target="_blank" rel="noopener noreferrer">成人百科 18+</a>
+</nav></header>
+<main>
+
+<div class="hero"><img src="hero.jpg" alt="蓝色赛道上飞驰的黄色方程式赛车">
+<div class="wrap intro"><h1>起步<br>反应测试<span class="check"></span></h1><p>五盏红灯全部熄灭时，立刻起跑。</p></div></div>
+<section id="play" class="wrap" aria-label="起步测试">
+<div class="pad">
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<p id="message" role="status">点击下方按钮或按空格键开始</p>
+<button id="start">开始测试</button></div>
+<div class="stats">
+<div class="pair"><div><span>本次反应 / 毫秒</span><strong id="last">---</strong></div><div><span>个人最佳 / 毫秒</span><strong id="best">---</strong></div></div>
+<div class="line"><span>最近五次 · 最新在左</span><button id="clear" disabled>清空记录</button></div>
+<div id="history"></div>
+</div>
+</section>
+<section id="more" class="wrap resources"><h2>赛事日历</h2>
+<div class="links"><a href="https://www.formula1.com/" target="_blank" rel="noopener noreferrer"><span><b>Formula 1</b><small>大奖赛赛历与积分榜</small></span></a>
+<a href="https://www.fia.com/" target="_blank" rel="noopener noreferrer"><span><b>国际汽联</b><small>赛事资讯与规则</small></span></a>
+<a href="https://www.24h-lemans.com/en" target="_blank" rel="noopener noreferrer"><span><b>勒芒 24 小时</b><small>耐力赛日程与赛道</small></span></a></div></section>
+</main>
+<footer class="wrap"><span>成绩仅保留在当前页面，设备延迟会影响计时。</span><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const $ = id => document.getElementById(id);
+
+const lamps = [...document.querySelectorAll('.lights i')], start = $('start');
+let timer, stage='idle', zero, best=Infinity, historyList=[];
+function historyView(){
+  $('history').replaceChildren(...Array.from({length:5},(_,i)=>{
+    const item=document.createElement('b');
+    item.textContent=historyList[i] ?? '–';
+    return item;
+  }));
+  $('best').textContent=best===Infinity?'---':best;
+  $('clear').disabled=!historyList.length || stage!=='idle';
+}
+function show(mode,label,message){
+  stage=mode;
+  start.className=mode;
+  start.textContent=label;
+  $('message').textContent=message;
+  $('clear').disabled=mode!=='idle'||!historyList.length;
+}
+function dark(){lamps.forEach(l=>l.classList.remove('lit'))}
+function light(i){
+  if(i<5){
+    lamps[i].classList.add('lit');
+    timer=setTimeout(()=>light(i+1),i===4?900+Math.random()*2400:650);
+  }else{
+    dark();
+    show('go','起跑！','灯灭了，立即点击或按空格键');
+    zero=performance.now();
+  }
+}
+function act(){
+  if(stage==='idle'){
+    show('wait','等待熄灯','红灯全部熄灭后再按一次');
+    light(0);
+    return;
+  }
+  const ms=Math.round(performance.now()-zero);
+  clearTimeout(timer);
+  dark();
+  const early=stage==='wait';
+  if(!early) best=Math.min(best,ms);
+  historyList.unshift(early?'抢跑':ms);
+  historyList.length=Math.min(historyList.length,5);
+  $('last').textContent=early?'抢跑':ms;
+  show('idle','再试一次',early?'抢跑了，请等五盏红灯全部熄灭':'本次反应 '+ms+' 毫秒');
+  historyView();
+}
+start.addEventListener('pointerdown',e=>{if(e.button===0 && e.isPrimary)act()});
+start.addEventListener('click',e=>{if(e.detail===0)act()});
+document.addEventListener('keydown',e=>{
+  if(e.code!=='Space'||(e.target!==document.body&&e.target!==start))return;
+  e.preventDefault();
+  if(!e.repeat)act();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&stage!=='idle'){
+    clearTimeout(timer);dark();show('idle','重新开始','已离开页面，本次不计成绩');
+  }
+});
+$('clear').onclick=()=>{
+  historyList=[];best=Infinity;$('last').textContent='---';
+  show('idle','开始测试','成绩已清空');historyView();
+};
+historyView();
+</script>
+</body></html>
